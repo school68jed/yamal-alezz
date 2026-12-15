@@ -124,7 +124,6 @@ textarea{min-height:140px;resize:vertical;line-height:1.8}
     <p>هذه شهادتك باسمك، احفظيها أو اطبعيها.</p>
     <canvas id="cert" width="2000" height="1414"></canvas>
     <img id="certImg" alt="شهادة شكر وتقدير">
-    <div class="tip" id="tip">إذا ما انحفظت الشهادة بالزر: اضغطي على الشهادة ضغطة مطوّلة واختاري «حفظ الصورة» أو «إضافة إلى الصور».</div>
     <div class="act">
       <button class="p" id="dl" type="button">تحميل الشهادة (صورة)</button>
       <button id="pr" type="button">طباعة</button>
@@ -221,7 +220,6 @@ $("dl").addEventListener("click", async () => {
   const a = document.createElement("a");
   a.href = certUrl; a.download = certName;
   document.body.appendChild(a); a.click(); a.remove();
-  $("tip").hidden = false;
 });
 $("pr").addEventListener("click", () => {
   $("printImg").src = $("certImg").src;
