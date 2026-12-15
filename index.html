@@ -111,7 +111,10 @@ textarea{min-height:140px;resize:vertical;line-height:1.8}
 #result[hidden]{display:none}
 #result h2{font-size:clamp(26px,4vw,34px);color:var(--teal);margin-bottom:6px}
 #result p{margin:0 0 18px;color:var(--mute)}
-#cert{width:100%;height:auto;border-radius:10px;display:block;background:var(--teal)}
+#cert{display:none}
+#certImg{width:100%;height:auto;border-radius:10px;display:block;background:var(--teal);-webkit-touch-callout:default}
+.tip{font-size:15px;color:var(--mute);background:#eef4f3;border-radius:12px;padding:10px 14px;margin-top:14px}
+.tip[hidden]{display:none}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .act button{flex:1 1 180px;min-height:52px;border-radius:14px;font-weight:800;font-size:17px;cursor:pointer;border:2px solid var(--teal);background:transparent;color:var(--cink)}
 .act .p{background:var(--teal);color:#fff}
@@ -120,6 +123,8 @@ textarea{min-height:140px;resize:vertical;line-height:1.8}
     <h2>شكرًا لكِ.. وصلت رسالتك</h2>
     <p>هذه شهادتك باسمك، احفظيها أو اطبعيها.</p>
     <canvas id="cert" width="2000" height="1414"></canvas>
+    <img id="certImg" alt="شهادة شكر وتقدير">
+    <div class="tip" id="tip">إذا ما انحفظت الشهادة بالزر: اضغطي على الشهادة ضغطة مطوّلة واختاري «حفظ الصورة» أو «إضافة إلى الصور».</div>
     <div class="act">
       <button class="p" id="dl" type="button">تحميل الشهادة (صورة)</button>
       <button id="pr" type="button">طباعة</button>
@@ -184,6 +189,7 @@ f.addEventListener("submit", async e => {
   const data = { role: role(), name, grade: role()==="student" ? $("grade").value : "", msg: text };
   send(data);
   await draw(data);
+  makeFile(data.name);
   $("formCard").hidden = true; $("result").hidden = false;
   $("result").scrollIntoView({behavior:"smooth", block:"start"});
 });
@@ -194,14 +200,31 @@ $("again").addEventListener("click", () => {
   $("formCard").scrollIntoView({behavior:"smooth"});
 });
 
-$("dl").addEventListener("click", () => {
+let certBlob = null, certUrl = "", certName = "شهادة.jpg";
+function makeFile(name){
+  certName = "شهادة رسالة إلى بطل - " + name + ".jpg";
+  const c = $("cert");
+  $("certImg").src = c.toDataURL("image/jpeg", .92);
+  certBlob = null;
+  c.toBlob(b => { certBlob = b; if(certUrl) URL.revokeObjectURL(certUrl); certUrl = URL.createObjectURL(b); }, "image/jpeg", .92);
+}
+$("dl").addEventListener("click", async () => {
+  if(!certBlob) { await new Promise(r=>setTimeout(r,400)); }
+  if(!certBlob) return;
+  const file = new File([certBlob], certName, {type:"image/jpeg"});
+  // الجوال: قائمة المشاركة فيها «حفظ الصورة»
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file], title:"شهادة شكر وتقدير"}); return; }
+    catch(e){ if(e && e.name==="AbortError") return; }
+  }
+  // الكمبيوتر: تنزيل مباشر
   const a = document.createElement("a");
-  a.href = $("cert").toDataURL("image/png");
-  a.download = "شهادة رسالة إلى بطل - " + nameI.value.trim() + ".png";
+  a.href = certUrl; a.download = certName;
   document.body.appendChild(a); a.click(); a.remove();
+  $("tip").hidden = false;
 });
 $("pr").addEventListener("click", () => {
-  $("printImg").src = $("cert").toDataURL("image/png");
+  $("printImg").src = $("certImg").src;
   setTimeout(() => { try { window.print(); } catch(_){} }, 200);
 });
 
