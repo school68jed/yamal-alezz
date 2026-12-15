@@ -131,7 +131,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.8}
 footer{text-align:center;color:#b9cecb;font-size:14px;padding:0 16px 40px}
 #printArea{display:none}
 </style>
-<footer>رائدة النشاط: فاطمة الشهري · مديرة المدرسة: سمر إبراهيم<br>المتوسطة الثامنة والستون بجدة · #يامال_العز</footer>
+<footer>معلمة المهارات الرقمية: نجد الدغماني · رائدة النشاط: فاطمة الشهري · مديرة المدرسة: سمر إبراهيم<br>المتوسطة الثامنة والستون بجدة · #يامال_العز</footer>
 <div id="printArea"><img id="printImg" alt="شهادة شكر وتقدير"></div>
 
 <script>
@@ -140,6 +140,7 @@ footer{text-align:center;color:#b9cecb;font-size:14px;padding:0 16px 40px}
 const CFG = {
   school: "المتوسطة الثامنة والستون بجدة",
   office: "الإدارة العامة للتعليم بمحافظة جدة",
+  teacher: "نجد الدغماني",
   activityLead: "فاطمة الشهري",
   principal: "سمر إبراهيم",
   /* لتجميع الرسائل في Google Forms (اختياري): ضعي رابط formResponse ومعرّفات الحقول */
@@ -254,7 +255,8 @@ async function draw(d){
   // الترويسة
   ctx.fillStyle = "#fff"; ctx.textAlign = "right"; ctx.font = "700 32px Tajawal";
   ["المملكة العربية السعودية","وزارة التعليم",CFG.office,CFG.school].forEach((t,i)=>ctx.fillText(t, W-140, 165+i*46));
-  put(ctx,"moe",290,215,150);
+  put(ctx,"moe",290,200,135);
+  put(ctx,"ez",290,322,62);
   put(ctx,"yamal",W/2,250,250);
 
   // العنوان
@@ -288,18 +290,18 @@ async function draw(d){
   ctx.fillStyle = "#fff";
   ql.forEach((l,i)=>ctx.fillText(l, W/2, boxY+58+i*54));
 
-  // التواقيع والتاريخ والشعار
-  const sy = H - 210;
+  // التواقيع والتاريخ
+  const sy = H - 200;
   let hijri = "";
   try{ hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date()); }catch(_){}
-  ctx.font = "700 32px Tajawal"; ctx.fillStyle = "#c9d3d1";
-  ctx.fillText("رائدة النشاط", W-440, sy); ctx.fillText("مديرة المدرسة", 440, sy);
-  ctx.font = "700 42px Tajawal"; ctx.fillStyle = "#fff";
-  ctx.fillText(CFG.activityLead, W-440, sy+62); ctx.fillText(CFG.principal, 440, sy+62);
+  ctx.font = "500 28px Tajawal"; ctx.fillStyle = "#c9d3d1"; ctx.fillText(hijri, 290, 400);
+  const sig = [[W-420,"معلمة المهارات الرقمية",CFG.teacher],[W/2,"رائدة النشاط",CFG.activityLead],[420,"مديرة المدرسة",CFG.principal]];
   ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 2;
-  [W-440,440].forEach(x=>{ ctx.beginPath(); ctx.moveTo(x-160, sy+92); ctx.lineTo(x+160, sy+92); ctx.stroke(); });
-  put(ctx,"ez",W/2,sy+20,82);
-  ctx.font = "500 28px Tajawal"; ctx.fillStyle = "#c9d3d1"; ctx.fillText(hijri, W/2, sy+105);
+  sig.forEach(([x,t,n])=>{
+    ctx.font = "700 32px Tajawal"; ctx.fillStyle = "#c9d3d1"; ctx.fillText(t, x, sy);
+    ctx.font = "700 42px Tajawal"; ctx.fillStyle = "#fff"; ctx.fillText(n, x, sy+62);
+    ctx.beginPath(); ctx.moveTo(x-170, sy+92); ctx.lineTo(x+170, sy+92); ctx.stroke();
+  });
 }
 
 function roundRect(ctx,x,y,w,h,r){
