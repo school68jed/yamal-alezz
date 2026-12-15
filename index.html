@@ -132,7 +132,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.8}
 footer{text-align:center;color:#b9cecb;font-size:14px;padding:0 16px 40px}
 #printArea{display:none}
 </style>
-<footer>معلمة المهارات الرقمية: نجد الدغماني · رائدة النشاط: فاطمة الشهري · مديرة المدرسة: سمر إبراهيم<br>المتوسطة الثامنة والستون بجدة · #يامال_العز</footer>
+<footer>رائدة النشاط: فاطمة الشهري · معلمة المهارات الرقمية: نجد الدغماني · مديرة المدرسة: سمر إبراهيم<br>المتوسطة الثامنة والستون بجدة · #يامال_العز</footer>
 <div id="printArea"><img id="printImg" alt="شهادة شكر وتقدير"></div>
 
 <script>
@@ -296,7 +296,7 @@ async function draw(d){
   let hijri = "";
   try{ hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date()); }catch(_){}
   ctx.font = "500 28px Tajawal"; ctx.fillStyle = "#c9d3d1"; ctx.fillText(hijri, 290, 400);
-  const sig = [[W-420,"معلمة المهارات الرقمية",CFG.teacher],[W/2,"رائدة النشاط",CFG.activityLead],[420,"مديرة المدرسة",CFG.principal]];
+  const sig = [[W-420,"رائدة النشاط",CFG.activityLead],[W/2,"معلمة المهارات الرقمية",CFG.teacher],[420,"مديرة المدرسة",CFG.principal]];
   ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 2;
   sig.forEach(([x,t,n])=>{
     ctx.font = "700 32px Tajawal"; ctx.fillStyle = "#c9d3d1"; ctx.fillText(t, x, sy);
